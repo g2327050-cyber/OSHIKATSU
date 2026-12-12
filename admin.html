@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <title>【管理者】プロフィールカード作成＆印刷</title>
-  <!-- ポップな丸ゴシックフォント（Google Fonts）の読み込み -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
@@ -76,7 +75,6 @@
     const canvas = document.getElementById('cardCanvas');
     const ctx = canvas.getContext('2d');
 
-    // 6種類の背景画像を事前読み込み
     const bgImages = {};
     for (let i = 1; i <= 6; i++) {
       const img = new Image();
@@ -173,51 +171,102 @@
     }
 
     // ========================================================
-    // タイプ別の描画関数（今後1〜6を個別に調整できるように分離）
+    // card3（日常をともにタイプ）専用レイアウト
     // ========================================================
-    function drawLayoutCard4(r) {
-      // 1. スタッフ名・年齢
+    function drawLayoutCard3(r) {
+      // 1. スタッフ名（OK）・年齢（右へ調整 +10px）
       drawCenteredBoxText(r['スタッフ名'], 185, 244, 190, 22, 1);
-      drawCenteredBoxText(r['年齢'], 392, 244, 90, 22, 1);
+      drawCenteredBoxText(r['年齢'], 402, 244, 90, 22, 1);
 
-      // 2. 性別（チェックマーク ✔ を少し右へ調整済）
+      // 2. 性別（右へ調整）
       ctx.font = "bold 20px sans-serif";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       const gender = String(r['性別'] || '');
       if (gender.includes('男')) {
-        ctx.fillText("✔", 520, 244); // 男性
+        ctx.fillText("✔", 529, 244); // 男性
       } else if (gender.includes('女')) {
-        ctx.fillText("✔", 579, 244); // 女性
+        ctx.fillText("✔", 591, 244); // 女性
       } else if (gender !== '') {
-        ctx.fillText("✔", 638, 244); // その他
+        ctx.fillText("✔", 653, 244); // その他
       }
 
-      // 3. 推しの名前・きっかけ・好きなところ
+      // 3. 推しの名前（OK）・きっかけ（少し上 -7px）・好きなところ（OK）
+      drawCenteredBoxText(r['推しの名前'], 390, 323, 580, 23, 1);
+      drawCenteredBoxText(r['推しを知ったきっかけ'], 390, 393, 580, 21, 1);
+      drawCenteredBoxText(r['推しの好きなところ'], 390, 478, 580, 21, 1);
+
+      // 4. 推し活のスタイル ＆ 大切にしていること（少し下 +7px）
+      drawCenteredBoxText(r['推し活のスタイル'], 210, 572, 260, 19, 1);
+      drawCenteredBoxText(r['推し活での幸せ・大切にしていること'], 542, 572, 280, 18, 2);
+
+      // 5. 質問１（よく行く場所） ＆ 質問２（推しグッズ）（少し下 +7px）
+      drawCenteredBoxText(r['質問１'], 210, 658, 260, 19, 1);
+      drawCenteredBoxText(r['質問２'], 542, 658, 280, 19, 1);
+
+      // 6. 質問３（1か月の金額） ＆ 質問４（日常に変化したこと）（少し下 +7px）
+      drawCenteredBoxText(r['質問３'], 210, 744, 230, 19, 1);
+      drawCenteredBoxText(r['質問４'], 542, 744, 280, 19, 2);
+
+      // 7. フリースペース（OK）
+      drawCenteredBoxText(r['フリースペース'], 385, 867, 580, 21, 4);
+
+      // 8. 右ページ：一緒に企画したスタッフ 1〜3（全員分少し右 X:1152 ＆ 少し上 -5px）
+      const mateConfigs = [
+        { id: 'mate1', nameY: 133, oshiY: 171, styleY: 213 },
+        { id: 'mate2', nameY: 283, oshiY: 321, styleY: 363 },
+        { id: 'mate3', nameY: 433, oshiY: 471, styleY: 509 }
+      ];
+
+      mateConfigs.forEach(cfg => {
+        const val = document.getElementById(cfg.id).value;
+        if (val !== "") {
+          const m = allRecords[Number(val)];
+          drawCenteredBoxText(m['スタッフ名'], 1152, cfg.nameY, 280, 18, 1);
+          drawCenteredBoxText(m['推しの名前'], 1152, cfg.oshiY, 280, 18, 1);
+          drawCenteredBoxText(m['推し活のスタイル'], 1152, cfg.styleY, 280, 18, 1);
+        }
+      });
+    }
+
+    // ========================================================
+    // card4（ものであふれるタイプ）専用レイアウト
+    // ========================================================
+    function drawLayoutCard4(r) {
+      drawCenteredBoxText(r['スタッフ名'], 185, 244, 190, 22, 1);
+      drawCenteredBoxText(r['年齢'], 392, 244, 90, 22, 1);
+
+      ctx.font = "bold 20px sans-serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      const gender = String(r['性別'] || '');
+      if (gender.includes('男')) {
+        ctx.fillText("✔", 520, 244);
+      } else if (gender.includes('女')) {
+        ctx.fillText("✔", 579, 244);
+      } else if (gender !== '') {
+        ctx.fillText("✔", 638, 244);
+      }
+
       drawCenteredBoxText(r['推しの名前'], 390, 323, 580, 23, 1);
       drawCenteredBoxText(r['推しを知ったきっかけ'], 390, 400, 580, 21, 1);
       drawCenteredBoxText(r['推しの好きなところ'], 390, 478, 580, 21, 1);
 
-      // 4. 推し活のスタイル ＆ 大切にしていること
       drawCenteredBoxText(r['推し活のスタイル'], 210, 565, 260, 19, 1);
       drawCenteredBoxText(r['推し活での幸せ・大切にしていること'], 542, 565, 280, 18, 2);
 
-      // 5. 質問１（最近買った推しグッズ） ＆ 質問２（1か月の予算）
       drawCenteredBoxText(r['質問１'], 210, 651, 260, 19, 1);
       drawCenteredBoxText(r['質問２'], 525, 651, 230, 19, 1);
 
-      // 6. 質問３（自慢したいもの） ＆ 質問４（1つだけ残すなら）
       drawCenteredBoxText(r['質問３'], 210, 737, 260, 18, 2);
       drawCenteredBoxText(r['質問４'], 542, 737, 280, 19, 2);
 
-      // 7. フリースペース
       drawCenteredBoxText(r['フリースペース'], 385, 867, 580, 21, 4);
 
-      // 8. 右ページ：一緒に企画したスタッフ 1〜3（1人目・2人目の推し活スタイルを下に調整済）
       const mateConfigs = [
-        { id: 'mate1', nameY: 138, oshiY: 176, styleY: 218 }, // 1人目 (+4px調整)
-        { id: 'mate2', nameY: 288, oshiY: 326, styleY: 368 }, // 2人目 (+4px調整)
-        { id: 'mate3', nameY: 438, oshiY: 476, styleY: 514 }  // 3人目（そのまま）
+        { id: 'mate1', nameY: 138, oshiY: 176, styleY: 218 },
+        { id: 'mate2', nameY: 288, oshiY: 326, styleY: 368 },
+        { id: 'mate3', nameY: 438, oshiY: 476, styleY: 514 }
       ];
 
       mateConfigs.forEach(cfg => {
@@ -253,19 +302,14 @@
 
       ctx.fillStyle = "#3a2e39";
 
-      // プロフタイプに応じて配置を切り替え（現在はcard4基準で描画、他のタイプも個別調整可能）
-      if (typeNum === 4) {
+      // プロフタイプごとに専用の配置関数を呼び出し
+      if (typeNum === 3) {
+        drawLayoutCard3(mainRecord);
+      } else if (typeNum === 4) {
         drawLayoutCard4(mainRecord);
-      } else if (typeNum === 1) {
-        drawLayoutCard4(mainRecord); // ← 次回ここをcard1専用に調整します
-      } else if (typeNum === 2) {
-        drawLayoutCard4(mainRecord); // ← 次回ここをcard2専用に調整します
-      } else if (typeNum === 3) {
-        drawLayoutCard4(mainRecord); // ← 次回ここをcard3専用に調整します
-      } else if (typeNum === 5) {
-        drawLayoutCard4(mainRecord); // ← 次回ここをcard5専用に調整します
-      } else if (typeNum === 6) {
-        drawLayoutCard4(mainRecord); // ← 次回ここをcard6専用に調整します
+      } else {
+        // card1, card2, card5, card6 は今後個別に調整（現在はcard4ベースで仮表示）
+        drawLayoutCard4(mainRecord);
       }
     }
 
