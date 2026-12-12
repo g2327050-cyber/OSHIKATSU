@@ -171,7 +171,7 @@
     }
 
     function drawCheckMark(x, y) {
-      ctx.font = "bold 17px sans-serif";
+      ctx.font = "bold 16px sans-serif";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.fillText("✔", x, y);
@@ -181,46 +181,46 @@
     // card1（ノーマルタイプ）専用レイアウト
     // ========================================================
     function drawLayoutCard1(r) {
-      // 1. スタッフ名・年齢（少し上）・性別（テキスト記入）
+      // 1. スタッフ名・年齢・性別（テキスト記入・はみ出し防止幅設定）
       drawCenteredBoxText(r['スタッフ名'], 185, 205, 190, 21, 1);
       drawCenteredBoxText(r['年齢'], 392, 205, 90, 21, 1);
-      drawCenteredBoxText(r['性別'], 590, 205, 140, 20, 1);
+      drawCenteredBoxText(r['性別'], 590, 205, 115, 15, 1);
 
-      // 2. 推しの名前・きっかけ・好きなところ（もっと上）
-      drawCenteredBoxText(r['推しの名前'], 390, 274, 580, 22, 1);
-      drawCenteredBoxText(r['推しを知ったきっかけ'], 390, 344, 580, 20, 1);
-      drawCenteredBoxText(r['推しの好きなところ'], 390, 414, 580, 20, 1);
+      // 2. 推しの名前・きっかけ・好きなところ（見出しと重ならないよう下へ微調整）
+      drawCenteredBoxText(r['推しの名前'], 390, 280, 580, 22, 1);
+      drawCenteredBoxText(r['推しを知ったきっかけ'], 390, 352, 580, 20, 1);
+      drawCenteredBoxText(r['推しの好きなところ'], 390, 424, 580, 20, 1);
 
-      // 3. 推し活のスタイル ＆ 大切にしていること（縦に並んでもっと上）
-      drawCenteredBoxText(r['推し活のスタイル'], 390, 484, 580, 20, 1);
-      drawCenteredBoxText(r['推し活での幸せ・大切にしていること'], 390, 554, 580, 20, 1);
+      // 3. 推し活のスタイル ＆ 大切にしていること（縦並び各枠の中央へ）
+      drawCenteredBoxText(r['推し活のスタイル'], 390, 496, 580, 20, 1);
+      drawCenteredBoxText(r['推し活での幸せ・大切にしていること'], 390, 568, 580, 19, 1);
 
-      // 4. 質問１（よくいく場所・参加するもの：チェックマーク記入）
+      // 4. 質問１（よくいく場所・参加するもの：チェックマーク調整済）
       const q1 = String(r['質問１'] || '');
-      if (q1.includes('ライブ') || q1.includes('コンサート')) drawCheckMark(112, 616);
-      if (q1.includes('イベント') || q1.includes('展示会')) drawCheckMark(112, 635);
-      if (q1.includes('聖地')) drawCheckMark(112, 654);
-      if (q1.includes('コラボ') || q1.includes('カフェ')) drawCheckMark(410, 616);
-      if (q1.includes('自宅') || q1.includes('配信') || q1.includes('SNS')) drawCheckMark(410, 635);
-      if (q1.includes('その他')) drawCheckMark(410, 654);
+      if (q1.includes('ライブ') || q1.includes('コンサート')) drawCheckMark(108, 613);
+      if (q1.includes('イベント') || q1.includes('展示会')) drawCheckMark(108, 632);
+      if (q1.includes('聖地')) drawCheckMark(108, 651);
+      if (q1.includes('コラボ') || q1.includes('カフェ')) drawCheckMark(405, 613);
+      if (q1.includes('自宅') || q1.includes('配信') || q1.includes('SNS')) drawCheckMark(405, 632);
+      if (q1.includes('その他')) drawCheckMark(405, 651);
 
-      // 5. 質問２（1か月の時間）＆ 質問３（1か月の金額）
-      drawCenteredBoxText(r['質問２'], 210, 728, 210, 19, 1);
-      drawCenteredBoxText(r['質問３'], 530, 728, 210, 19, 1);
+      // 5. 質問２（1か月の時間）＆ 質問３（1か月の金額）（枠の中央へ調整）
+      drawCenteredBoxText(r['質問２'], 210, 734, 210, 19, 1);
+      drawCenteredBoxText(r['質問３'], 530, 734, 210, 19, 1);
 
-      // 6. 質問４（よく使うお金の使い道：チェックマーク記入）
+      // 6. 質問４（よく使うお金の使い道：チェックマーク調整済）
       const q4 = String(r['質問４'] || '');
-      if (q4.includes('チケット') || q4.includes('遠征')) drawCheckMark(112, 794);
-      if (q4.includes('グッズ')) drawCheckMark(112, 813);
-      if (q4.includes('CD') || q4.includes('円盤') || q4.includes('書籍')) drawCheckMark(112, 832);
-      if (q4.includes('課金') || q4.includes('スパチャ')) drawCheckMark(410, 794);
-      if (q4.includes('飲食') || q4.includes('コラボ')) drawCheckMark(410, 813);
-      if (q4.includes('その他')) drawCheckMark(410, 832);
+      if (q4.includes('チケット') || q4.includes('遠征')) drawCheckMark(108, 791);
+      if (q4.includes('グッズ')) drawCheckMark(108, 810);
+      if (q4.includes('CD') || q4.includes('円盤') || q4.includes('書籍')) drawCheckMark(108, 829);
+      if (q4.includes('課金') || q4.includes('スパチャ')) drawCheckMark(405, 791);
+      if (q4.includes('飲食') || q4.includes('コラボ')) drawCheckMark(405, 810);
+      if (q4.includes('その他')) drawCheckMark(405, 829);
 
-      // 7. フリースペース（もっと下へ）
+      // 7. フリースペース
       drawCenteredBoxText(r['フリースペース'], 385, 912, 580, 20, 2);
 
-      // 8. 右ページ：一緒に企画したスタッフ 1〜3（全員分少し下へ +12px）
+      // 8. 右ページ：一緒に企画したスタッフ 1〜3
       const mateConfigs = [
         { id: 'mate1', nameY: 150, oshiY: 188, styleY: 226 },
         { id: 'mate2', nameY: 300, oshiY: 338, styleY: 376 },
@@ -245,16 +245,17 @@
       drawCenteredBoxText(r['スタッフ名'], 185, 230, 190, 22, 1);
       drawCenteredBoxText(r['年齢'], 392, 230, 90, 22, 1);
 
+      // 性別（少し右へ調整済）
       ctx.font = "bold 20px sans-serif";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       const gender = String(r['性別'] || '');
       if (gender.includes('男')) {
-        ctx.fillText("✔", 505, 232);
+        ctx.fillText("✔", 510, 232);
       } else if (gender.includes('女')) {
-        ctx.fillText("✔", 563, 232);
+        ctx.fillText("✔", 568, 232);
       } else if (gender !== '') {
-        ctx.fillText("✔", 621, 232);
+        ctx.fillText("✔", 626, 232);
       }
 
       drawCenteredBoxText(r['推しの名前'], 390, 306, 580, 23, 1);
@@ -264,24 +265,27 @@
       drawCenteredBoxText(r['推し活のスタイル'], 210, 550, 260, 19, 1);
       drawCenteredBoxText(r['推し活での幸せ・大切にしていること'], 542, 550, 280, 18, 2);
 
+      // 質問１（よくいく場所・参加するもの：チェックマークを□の中央へ微調整）
       const q1 = String(r['質問１'] || '');
-      if (q1.includes('ライブ') || q1.includes('コンサート')) drawCheckMark(90, 632);
-      if (q1.includes('舞台') || q1.includes('観劇')) drawCheckMark(90, 654);
-      if (q1.includes('イベント') || q1.includes('握手会')) drawCheckMark(90, 676);
-      if (q1.includes('聖地')) drawCheckMark(278, 632);
-      if (q1.includes('その他')) drawCheckMark(278, 654);
+      if (q1.includes('ライブ') || q1.includes('コンサート')) drawCheckMark(86, 629);
+      if (q1.includes('舞台') || q1.includes('観劇')) drawCheckMark(86, 651);
+      if (q1.includes('イベント') || q1.includes('握手会')) drawCheckMark(86, 673);
+      if (q1.includes('聖地')) drawCheckMark(274, 629);
+      if (q1.includes('その他')) drawCheckMark(274, 651);
 
       drawCenteredBoxText(r['質問２'], 542, 660, 280, 19, 2);
 
-      drawCenteredBoxText(r['質問３'], 210, 750, 260, 19, 1);
-      drawCenteredBoxText(r['質問４'], 542, 750, 280, 19, 2);
+      // 質問３（行動範囲）＆ 質問４（一番思い出に残っていること：見出しと重ならないよう下へ）
+      drawCenteredBoxText(r['質問３'], 210, 762, 260, 19, 1);
+      drawCenteredBoxText(r['質問４'], 542, 765, 280, 19, 2);
 
       drawCenteredBoxText(r['フリースペース'], 385, 867, 580, 21, 4);
 
+      // 右ページ：一緒に企画したスタッフ 1〜3（全員少し下へ調整）
       const mateConfigs = [
-        { id: 'mate1', nameY: 138, oshiY: 176, styleY: 218 },
-        { id: 'mate2', nameY: 293, oshiY: 331, styleY: 373 },
-        { id: 'mate3', nameY: 443, oshiY: 481, styleY: 519 }
+        { id: 'mate1', nameY: 144, oshiY: 182, styleY: 222 },
+        { id: 'mate2', nameY: 298, oshiY: 336, styleY: 376 },
+        { id: 'mate3', nameY: 448, oshiY: 486, styleY: 524 }
       ];
 
       mateConfigs.forEach(cfg => {
@@ -404,16 +408,17 @@
       drawCenteredBoxText(r['スタッフ名'], 185, 244, 190, 22, 1);
       drawCenteredBoxText(r['年齢'], 392, 244, 90, 22, 1);
 
+      // 性別（少し右へ微調整）
       ctx.font = "bold 20px sans-serif";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       const gender = String(r['性別'] || '');
       if (gender.includes('男')) {
-        ctx.fillText("✔", 529, 244);
+        ctx.fillText("✔", 534, 244);
       } else if (gender.includes('女')) {
-        ctx.fillText("✔", 591, 244);
+        ctx.fillText("✔", 596, 244);
       } else if (gender !== '') {
-        ctx.fillText("✔", 653, 244);
+        ctx.fillText("✔", 658, 244);
       }
 
       drawCenteredBoxText(r['推しの名前'], 390, 323, 580, 23, 1);
@@ -423,30 +428,33 @@
       drawCenteredBoxText(r['推し活のスタイル'], 210, 554, 260, 19, 1);
       drawCenteredBoxText(r['推し活での幸せ・大切にしていること'], 554, 554, 270, 18, 2);
 
+      // 質問１（チェックマークを□の中央へ左上微調整）
       const q1 = String(r['質問１'] || '');
-      if (q1.includes('SNS')) drawCheckMark(127, 626);
-      if (q1.includes('配信') || q1.includes('動画')) drawCheckMark(127, 645);
-      if (q1.includes('公式') || q1.includes('アプリ')) drawCheckMark(127, 664);
-      if (q1.includes('ニュース') || q1.includes('メディア')) drawCheckMark(424, 626);
-      if (q1.includes('ファン') || q1.includes('ブログ')) drawCheckMark(424, 645);
-      if (q1.includes('その他')) drawCheckMark(424, 664);
+      if (q1.includes('SNS')) drawCheckMark(121, 623);
+      if (q1.includes('配信') || q1.includes('動画')) drawCheckMark(121, 642);
+      if (q1.includes('公式') || q1.includes('アプリ')) drawCheckMark(121, 661);
+      if (q1.includes('ニュース') || q1.includes('メディア')) drawCheckMark(418, 623);
+      if (q1.includes('ファン') || q1.includes('ブログ')) drawCheckMark(418, 642);
+      if (q1.includes('その他')) drawCheckMark(418, 661);
 
       drawCenteredBoxText(r['質問２'], 210, 737, 210, 19, 1);
       drawCenteredBoxText(r['質問３'], 542, 737, 280, 19, 1);
 
+      // 質問４（チェックマークを□の中央へ左上微調整）
       const q4 = String(r['質問４'] || '');
-      if (q4.includes('サブスク') || q4.includes('チケット')) drawCheckMark(127, 807);
-      if (q4.includes('課金') || q4.includes('スパチャ')) drawCheckMark(127, 826);
-      if (q4.includes('雑誌') || q4.includes('書籍') || q4.includes('資料')) drawCheckMark(127, 845);
-      if (q4.includes('グッズ') || q4.includes('円盤')) drawCheckMark(424, 807);
-      if (q4.includes('その他')) drawCheckMark(424, 826);
+      if (q4.includes('サブスク') || q4.includes('チケット')) drawCheckMark(121, 804);
+      if (q4.includes('課金') || q4.includes('スパチャ')) drawCheckMark(121, 823);
+      if (q4.includes('雑誌') || q4.includes('書籍') || q4.includes('資料')) drawCheckMark(121, 842);
+      if (q4.includes('グッズ') || q4.includes('円盤')) drawCheckMark(418, 804);
+      if (q4.includes('その他')) drawCheckMark(418, 823);
 
       drawCenteredBoxText(r['フリースペース'], 385, 925, 580, 20, 2);
 
+      // 右ページ：一緒に企画したスタッフ 1〜3（全員少し下へ微調整）
       const mateConfigs = [
-        { id: 'mate1', nameY: 138, oshiY: 176, styleY: 218 },
-        { id: 'mate2', nameY: 293, oshiY: 331, styleY: 373 },
-        { id: 'mate3', nameY: 443, oshiY: 481, styleY: 519 }
+        { id: 'mate1', nameY: 143, oshiY: 181, styleY: 222 },
+        { id: 'mate2', nameY: 298, oshiY: 336, styleY: 377 },
+        { id: 'mate3', nameY: 448, oshiY: 486, styleY: 523 }
       ];
 
       mateConfigs.forEach(cfg => {
@@ -483,14 +491,17 @@
       drawCenteredBoxText(r['推しを知ったきっかけ'], 390, 382, 580, 21, 1);
       drawCenteredBoxText(r['推しの好きなところ'], 390, 458, 580, 21, 1);
 
-      drawCenteredBoxText(r['推し活のスタイル'], 390, 532, 580, 20, 1);
-      drawCenteredBoxText(r['推し活での幸せ・大切にしていること'], 390, 602, 580, 20, 1);
+      // 推し活のスタイル ＆ 大切にしていること（左のラベルにかぶらないよう少し右・枠内中央へ）
+      drawCenteredBoxText(r['推し活のスタイル'], 440, 535, 480, 19, 1);
+      drawCenteredBoxText(r['推し活での幸せ・大切にしていること'], 465, 605, 430, 19, 1);
 
-      drawCenteredBoxText(r['質問１'], 210, 682, 260, 18, 2);
-      drawCenteredBoxText(r['質問２'], 542, 682, 280, 18, 2);
+      // 質問１ ＆ 質問２（枠の中央へ微調整）
+      drawCenteredBoxText(r['質問１'], 225, 686, 240, 18, 2);
+      drawCenteredBoxText(r['質問２'], 555, 686, 260, 18, 2);
 
-      drawCenteredBoxText(r['質問３'], 230, 752, 240, 18, 2);
-      drawCenteredBoxText(r['質問４'], 565, 752, 260, 18, 2);
+      // 質問３ ＆ 質問４
+      drawCenteredBoxText(r['質問３'], 230, 756, 240, 18, 2);
+      drawCenteredBoxText(r['質問４'], 565, 756, 260, 18, 2);
 
       drawCenteredBoxText(r['フリースペース'], 385, 867, 580, 21, 4);
 
@@ -533,7 +544,6 @@
 
       ctx.fillStyle = "#3a2e39";
 
-      // プロフタイプごとに専用の配置関数を呼び出し（全6タイプ完成）
       if (typeNum === 1) {
         drawLayoutCard1(mainRecord);
       } else if (typeNum === 2) {
