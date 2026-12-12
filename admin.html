@@ -174,44 +174,36 @@
     // card3（日常をともにタイプ）専用レイアウト
     // ========================================================
     function drawLayoutCard3(r) {
-      // 1. スタッフ名（OK）・年齢（右へ調整 +10px）
       drawCenteredBoxText(r['スタッフ名'], 185, 244, 190, 22, 1);
       drawCenteredBoxText(r['年齢'], 402, 244, 90, 22, 1);
 
-      // 2. 性別（右へ調整）
       ctx.font = "bold 20px sans-serif";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       const gender = String(r['性別'] || '');
       if (gender.includes('男')) {
-        ctx.fillText("✔", 529, 244); // 男性
+        ctx.fillText("✔", 529, 244);
       } else if (gender.includes('女')) {
-        ctx.fillText("✔", 591, 244); // 女性
+        ctx.fillText("✔", 591, 244);
       } else if (gender !== '') {
-        ctx.fillText("✔", 653, 244); // その他
+        ctx.fillText("✔", 653, 244);
       }
 
-      // 3. 推しの名前（OK）・きっかけ（少し上 -7px）・好きなところ（OK）
       drawCenteredBoxText(r['推しの名前'], 390, 323, 580, 23, 1);
       drawCenteredBoxText(r['推しを知ったきっかけ'], 390, 393, 580, 21, 1);
       drawCenteredBoxText(r['推しの好きなところ'], 390, 478, 580, 21, 1);
 
-      // 4. 推し活のスタイル ＆ 大切にしていること（少し下 +7px）
       drawCenteredBoxText(r['推し活のスタイル'], 210, 572, 260, 19, 1);
       drawCenteredBoxText(r['推し活での幸せ・大切にしていること'], 542, 572, 280, 18, 2);
 
-      // 5. 質問１（よく行く場所） ＆ 質問２（推しグッズ）（少し下 +7px）
       drawCenteredBoxText(r['質問１'], 210, 658, 260, 19, 1);
       drawCenteredBoxText(r['質問２'], 542, 658, 280, 19, 1);
 
-      // 6. 質問３（1か月の金額） ＆ 質問４（日常に変化したこと）（少し下 +7px）
       drawCenteredBoxText(r['質問３'], 210, 744, 230, 19, 1);
       drawCenteredBoxText(r['質問４'], 542, 744, 280, 19, 2);
 
-      // 7. フリースペース（OK）
       drawCenteredBoxText(r['フリースペース'], 385, 867, 580, 21, 4);
 
-      // 8. 右ページ：一緒に企画したスタッフ 1〜3（全員分少し右 X:1152 ＆ 少し上 -5px）
       const mateConfigs = [
         { id: 'mate1', nameY: 133, oshiY: 171, styleY: 213 },
         { id: 'mate2', nameY: 283, oshiY: 321, styleY: 363 },
@@ -280,6 +272,67 @@
       });
     }
 
+    // ========================================================
+    // card6（周りの人と交流タイプ）専用レイアウト
+    // ========================================================
+    function drawLayoutCard6(r) {
+      // スタッフ名(OK)・年齢(ほんの少し右 +6px)
+      drawCenteredBoxText(r['スタッフ名'], 185, 244, 190, 22, 1);
+      drawCenteredBoxText(r['年齢'], 398, 244, 90, 22, 1);
+
+      // 性別(OK)
+      ctx.font = "bold 20px sans-serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      const gender = String(r['性別'] || '');
+      if (gender.includes('男')) {
+        ctx.fillText("✔", 520, 244);
+      } else if (gender.includes('女')) {
+        ctx.fillText("✔", 579, 244);
+      } else if (gender !== '') {
+        ctx.fillText("✔", 638, 244);
+      }
+
+      // 推しの名前(少し上)・きっかけ(上)・好きなところ(少し上)
+      drawCenteredBoxText(r['推しの名前'], 390, 306, 580, 23, 1);
+      drawCenteredBoxText(r['推しを知ったきっかけ'], 390, 368, 580, 21, 1);
+      drawCenteredBoxText(r['推しの好きなところ'], 390, 445, 580, 21, 1);
+
+      // 推し活のスタイル(もう少し上と右・横長枠中央)
+      drawCenteredBoxText(r['推し活のスタイル'], 390, 516, 580, 20, 1);
+
+      // 推し活での幸せ・大切にしていること(もう少し下と左・横長枠中央)
+      drawCenteredBoxText(r['推し活での幸せ・大切にしていること'], 390, 582, 580, 20, 1);
+
+      // 質問１（ファン同士で交流する一番の楽しみは？）＆ 質問２（SNSではどんな内容を投稿することが多い？）（下へ）
+      drawCenteredBoxText(r['質問１'], 210, 668, 260, 18, 2);
+      drawCenteredBoxText(r['質問２'], 542, 668, 280, 18, 2);
+
+      // 質問３（行動範囲）＆ 質問４（推しを通じて新しく出会えたもの・人は？）（もう少し下へ）
+      drawCenteredBoxText(r['質問３'], 210, 752, 260, 18, 2);
+      drawCenteredBoxText(r['質問４'], 542, 752, 280, 18, 2);
+
+      // フリースペース(OK)
+      drawCenteredBoxText(r['フリースペース'], 385, 867, 580, 21, 4);
+
+      // 右ページ：一緒に企画したスタッフ 1〜3
+      const mateConfigs = [
+        { id: 'mate1', nameY: 138, oshiY: 176, styleY: 218 },
+        { id: 'mate2', nameY: 288, oshiY: 326, styleY: 368 },
+        { id: 'mate3', nameY: 438, oshiY: 476, styleY: 514 }
+      ];
+
+      mateConfigs.forEach(cfg => {
+        const val = document.getElementById(cfg.id).value;
+        if (val !== "") {
+          const m = allRecords[Number(val)];
+          drawCenteredBoxText(m['スタッフ名'], 1140, cfg.nameY, 280, 18, 1);
+          drawCenteredBoxText(m['推しの名前'], 1140, cfg.oshiY, 280, 18, 1);
+          drawCenteredBoxText(m['推し活のスタイル'], 1140, cfg.styleY, 280, 18, 1);
+        }
+      });
+    }
+
     function drawCard() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (!mainRecord) {
@@ -307,8 +360,10 @@
         drawLayoutCard3(mainRecord);
       } else if (typeNum === 4) {
         drawLayoutCard4(mainRecord);
+      } else if (typeNum === 6) {
+        drawLayoutCard6(mainRecord);
       } else {
-        // card1, card2, card5, card6 は今後個別に調整（現在はcard4ベースで仮表示）
+        // card1, card2, card5 は今後個別に調整（現在はcard4ベースで仮表示）
         drawLayoutCard4(mainRecord);
       }
     }
