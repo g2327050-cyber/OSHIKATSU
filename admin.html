@@ -276,7 +276,7 @@
     // card6（周りの人と交流タイプ）専用レイアウト
     // ========================================================
     function drawLayoutCard6(r) {
-      // スタッフ名(OK)・年齢(ほんの少し右 +6px)
+      // スタッフ名(OK)・年齢(OK)
       drawCenteredBoxText(r['スタッフ名'], 185, 244, 190, 22, 1);
       drawCenteredBoxText(r['年齢'], 398, 244, 90, 22, 1);
 
@@ -293,33 +293,33 @@
         ctx.fillText("✔", 638, 244);
       }
 
-      // 推しの名前(少し上)・きっかけ(上)・好きなところ(少し上)
-      drawCenteredBoxText(r['推しの名前'], 390, 306, 580, 23, 1);
-      drawCenteredBoxText(r['推しを知ったきっかけ'], 390, 368, 580, 21, 1);
-      drawCenteredBoxText(r['推しの好きなところ'], 390, 445, 580, 21, 1);
+      // 推しの名前(少し下)・きっかけ(少し下)・好きなところ(少し下)
+      drawCenteredBoxText(r['推しの名前'], 390, 315, 580, 23, 1);
+      drawCenteredBoxText(r['推しを知ったきっかけ'], 390, 382, 580, 21, 1);
+      drawCenteredBoxText(r['推しの好きなところ'], 390, 458, 580, 21, 1);
 
-      // 推し活のスタイル(もう少し上と右・横長枠中央)
-      drawCenteredBoxText(r['推し活のスタイル'], 390, 516, 580, 20, 1);
+      // 推し活のスタイル(少し下)
+      drawCenteredBoxText(r['推し活のスタイル'], 390, 532, 580, 20, 1);
 
-      // 推し活での幸せ・大切にしていること(もう少し下と左・横長枠中央)
-      drawCenteredBoxText(r['推し活での幸せ・大切にしていること'], 390, 582, 580, 20, 1);
+      // 推し活での幸せ・大切にしていること(少し下)
+      drawCenteredBoxText(r['推し活での幸せ・大切にしていること'], 390, 602, 580, 20, 1);
 
-      // 質問１（ファン同士で交流する一番の楽しみは？）＆ 質問２（SNSではどんな内容を投稿することが多い？）（下へ）
-      drawCenteredBoxText(r['質問１'], 210, 668, 260, 18, 2);
-      drawCenteredBoxText(r['質問２'], 542, 668, 280, 18, 2);
+      // 質問１（ファン同士で交流する一番の楽しみは？）＆ 質問２（SNSではどんな内容を投稿することが多い？）（少し下へ）
+      drawCenteredBoxText(r['質問１'], 210, 682, 260, 18, 2);
+      drawCenteredBoxText(r['質問２'], 542, 682, 280, 18, 2);
 
-      // 質問３（行動範囲）＆ 質問４（推しを通じて新しく出会えたもの・人は？）（もう少し下へ）
-      drawCenteredBoxText(r['質問３'], 210, 752, 260, 18, 2);
-      drawCenteredBoxText(r['質問４'], 542, 752, 280, 18, 2);
+      // 質問３（行動範囲）＆ 質問４（推しを通じて新しく出会えたもの・人は？）（ちょっと右へ）
+      drawCenteredBoxText(r['質問３'], 230, 752, 240, 18, 2);
+      drawCenteredBoxText(r['質問４'], 565, 752, 260, 18, 2);
 
       // フリースペース(OK)
       drawCenteredBoxText(r['フリースペース'], 385, 867, 580, 21, 4);
 
-      // 右ページ：一緒に企画したスタッフ 1〜3
+      // 右ページ：一緒に企画したスタッフ 1(OK)・2(ほんの少し上)・3(少し上)
       const mateConfigs = [
         { id: 'mate1', nameY: 138, oshiY: 176, styleY: 218 },
-        { id: 'mate2', nameY: 288, oshiY: 326, styleY: 368 },
-        { id: 'mate3', nameY: 438, oshiY: 476, styleY: 514 }
+        { id: 'mate2', nameY: 284, oshiY: 322, styleY: 364 },
+        { id: 'mate3', nameY: 430, oshiY: 468, styleY: 506 }
       ];
 
       mateConfigs.forEach(cfg => {
