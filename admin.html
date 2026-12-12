@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <title>【管理者】プロフィールカード作成＆印刷</title>
   <style>
-    body { font-family: sans-serif; display: flex; margin: 0; height: 100vh; background: #f0f2f5; }
+    body { font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif; display: flex; margin: 0; height: 100vh; background: #f0f2f5; }
     .sidebar { width: 260px; background: #fff; border-right: 1px solid #ddd; overflow-y: auto; padding: 14px; }
     .list-item { padding: 10px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 8px; cursor: pointer; background: #fafafa; font-size: 0.85rem; }
     .list-item:hover, .list-item.active { background: #e3f2fd; border-color: #2196f3; }
@@ -36,7 +36,7 @@
     <div id="user-list">読み込み中...</div>
   </div>
 
-  <!-- 右側：一緒に企画したスタッフ選択＆プレビュー -->
+  <!-- 右側：プレビュー＆印刷 -->
   <div class="main">
     <div class="control-panel">
       <div class="control-group">
@@ -55,8 +55,8 @@
     </div>
 
     <div class="preview-wrap">
-      <!-- 1400x1000の横長見開きサイズ -->
-      <canvas id="cardCanvas" width="1400" height="1000"></canvas>
+      <!-- 元の画像比率に合わせたキャンバスサイズ（幅750 × 高さ1000） -->
+      <canvas id="cardCanvas" width="750" height="1000"></canvas>
     </div>
   </div>
 
@@ -69,12 +69,14 @@
     const canvas = document.getElementById('cardCanvas');
     const ctx = canvas.getContext('2d');
 
-    // 6種類の背景画像を事前読み込み（拡張子がjpgの場合は .jpg に変更してください）
+    // 6種類の背景画像を事前読み込み
     const bgImages = {};
     for (let i = 1; i <= 6; i++) {
       const img = new Image();
       img.src = `card${i}.png`;
-      img.onload = () => { if (mainRecord && Number(mainRecord['プロフタイプ']) === i) drawCard(); };
+      img.onload = () => {
+        if (mainRecord && Number(mainRecord['プロフタイプ']) === i) drawCard();
+      };
       bgImages[i] = img;
     }
 
@@ -122,17 +124,21 @@
     }
 
     // 長文を枠内に折り返して描画する補助関数
-    function drawWrappedText(text, x, y, maxWidth, lineHeight) {
+    function drawWrappedText(text, x, y, maxWidth, lineHeight, maxLines = 2) {
       if (!text) return;
       const str = String(text);
       let line = '';
       let currentY = y;
+      let lineCount = 0;
+
       for (let i = 0; i < str.length; i++) {
         const testLine = line + str[i];
         if (ctx.measureText(testLine).width > maxWidth && i > 0) {
           ctx.fillText(line, x, currentY);
           line = str[i];
           currentY += lineHeight;
+          lineCount++;
+          if (lineCount >= maxLines) return;
         } else {
           line = testLine;
         }
@@ -143,58 +149,85 @@
     function drawCard() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (!mainRecord) {
-        ctx.font = "24px sans-serif";
+        ctx.font = "20px sans-serif";
         ctx.fillStyle = "#666";
-        ctx.fillText("左の一覧からスタッフを選択してください", 450, 500);
+        ctx.fillText("左の一覧からスタッフを選択してください", 200, 500);
         return;
       }
 
       const typeNum = Number(mainRecord['プロフタイプ']) || 1;
       const bg = bgImages[typeNum];
-      if (bg && bg.complete) {
+      if (bg && bg.complete && bg.naturalWidth > 0) {
+        // 画像の縦横比に合わせてキャンバス高さを自動調整
+        const aspect = bg.naturalHeight / bg.naturalWidth;
+        if (canvas.height !== Math.round(canvas.width * aspect)) {
+          canvas.height = Math.round(canvas.width * aspect);
+        }
         ctx.drawImage(bg, 0, 0, canvas.width, canvas.height);
       }
 
       ctx.fillStyle = "#333333";
+      ctx.textBaseline = "middle";
+
+      // ==========================================
+      // 1. スタッフ名・年齢（今の位置をキープ）
+      // ==========================================
+      ctx.font = "bold 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(mainRecord['スタッフ名'] || '', 195, 198);
+      ctx.fillText(mainRecord['年齢'] || '', 390, 198);
+
+      // ==========================================
+      // 2. 性別（該当する□にチェックマーク ✔）
+      // ==========================================
       ctx.font = "bold 20px sans-serif";
+      ctx.textAlign = "left";
+      const gender = String(mainRecord['性別'] || '');
+      if (gender.includes('男')) {
+        ctx.fillText("✔", 514, 197); // 男性の□
+      } else if (gender.includes('女')) {
+        ctx.fillText("✔", 573, 197); // 女性の□
+      } else if (gender !== '') {
+        ctx.fillText("✔", 632, 197); // その他の□
+      }
 
-      // --- 左側ページ（メイン参加者のデータ配置） ---
-      // ※実際の画像サイズに合わせて微調整できるよう座標を整理しています
-      ctx.fillText(mainRecord['スタッフ名'] || '', 155, 250);
-      ctx.fillText(mainRecord['年齢'] || '', 370, 250);
-      ctx.fillText(mainRecord['性別'] || '', 510, 250);
+      // ==========================================
+      // 3. 推しの名前・きっかけ・好きなところ（横長枠）
+      // ==========================================
+      ctx.font = "bold 18px sans-serif";
+      ctx.fillText(mainRecord['推しの名前'] || '', 110, 275);
 
-      ctx.fillText(mainRecord['推しの名前'] || '', 160, 315);
-      drawWrappedText(mainRecord['推しを知ったきっかけ'], 60, 385, 560, 24);
-      drawWrappedText(mainRecord['推しの好きなところ'], 60, 475, 560, 24);
-      ctx.fillText(mainRecord['推し活のスタイル'] || '', 170, 560);
-      drawWrappedText(mainRecord['推し活での幸せ・大切にしていること'], 60, 625, 560, 24);
+      ctx.font = "16px sans-serif";
+      drawWrappedText(mainRecord['推しを知ったきっかけ'], 110, 355, 580, 20, 1);
+      drawWrappedText(mainRecord['推しの好きなところ'], 110, 435, 580, 20, 1);
 
-      // タイプ別の質問1〜4の描画（ノーマルタイプ等のレイアウト基準）
-      ctx.font = "18px sans-serif";
-      drawWrappedText("・" + (mainRecord['質問１'] || ''), 65, 710, 560, 22);
-      ctx.fillText(mainRecord['質問２'] || '', 180, 810);
-      ctx.fillText(mainRecord['質問３'] || '', 470, 810);
-      drawWrappedText("・" + (mainRecord['質問４'] || ''), 65, 890, 560, 22);
+      // ==========================================
+      // 4. 推し活のスタイル（左）＆ 大切にしていること（右）
+      // ==========================================
+      ctx.font = "15px sans-serif";
+      drawWrappedText(mainRecord['推し活のスタイル'], 100, 518, 250, 18, 1);
+      drawWrappedText(mainRecord['推し活での幸せ・大切にしていること'], 415, 518, 265, 18, 1);
 
-      // フリースペース
-      drawWrappedText(mainRecord['フリースペース'], 170, 965, 460, 20);
+      // ==========================================
+      // 5. 質問１（左下上段）＆ 質問２（右下上段）
+      // ==========================================
+      drawWrappedText(mainRecord['質問１'], 100, 608, 250, 18, 1);
+      // 質問２は右側に「円」があるため右寄せで「円」の左側に配置
+      ctx.textAlign = "right";
+      ctx.fillText(mainRecord['質問２'] || '', 645, 608);
+      ctx.textAlign = "left";
 
-      // --- 右側ページ（一緒に企画したスタッフ 1〜3） ---
-      const mates = ['mate1', 'mate2', 'mate3'];
-      const baseYs = [225, 415, 605]; // 1, 2, 3それぞれの開始Y座標
-      ctx.font = "bold 19px sans-serif";
+      // ==========================================
+      // 6. 質問３（左下下段）＆ 質問４（右下下段）
+      // ==========================================
+      drawWrappedText(mainRecord['質問３'], 100, 698, 250, 18, 1);
+      drawWrappedText(mainRecord['質問４'], 415, 698, 265, 18, 1);
 
-      mates.forEach((id, i) => {
-        const val = document.getElementById(id).value;
-        if (val !== "") {
-          const m = allRecords[Number(val)];
-          const y = baseYs[i];
-          ctx.fillText(m['スタッフ名'] || '', 890, y);
-          ctx.fillText(m['推しの名前'] || '', 890, y + 48);
-          ctx.fillText(m['推し活のスタイル'] || '', 890, y + 96);
-        }
-      });
+      // ==========================================
+      // 7. フリースペース（一番下の大きな枠）
+      // ==========================================
+      ctx.font = "15px sans-serif";
+      drawWrappedText(mainRecord['フリースペース'], 105, 795, 570, 22, 4);
     }
 
     window.onload = () => {
