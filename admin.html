@@ -197,11 +197,11 @@
 
       // 4. 質問１（よくいく場所・参加するもの：チェックマーク調整済）
       const q1 = String(r['質問１'] || '');
-      if (q1.includes('ライブ') || q1.includes('コンサート')) drawCheckMark(103, 555);
-      if (q1.includes('イベント') || q1.includes('展示会')) drawCheckMark(103, 593);
-      if (q1.includes('聖地')) drawCheckMark(103, 610);
-      if (q1.includes('コラボ') || q1.includes('カフェ')) drawCheckMark(407, 555);
-      if (q1.includes('自宅') || q1.includes('配信') || q1.includes('SNS')) drawCheckMark(407, 593);
+      if (q1.includes('ライブ') || q1.includes('コンサート')) drawCheckMark(103, 554);
+      if (q1.includes('イベント') || q1.includes('展示会')) drawCheckMark(103, 591);
+      if (q1.includes('聖地')) drawCheckMark(103, 609);
+      if (q1.includes('コラボ') || q1.includes('カフェ')) drawCheckMark(407, 554);
+      if (q1.includes('自宅') || q1.includes('配信') || q1.includes('SNS')) drawCheckMark(407, 591);
       if (q1.includes('その他')) drawCheckMark(407, 610);
 
       // 5. 質問２（1か月の時間）＆ 質問３（1か月の金額）（枠の中央へ調整）
@@ -213,9 +213,9 @@
       if (q4.includes('チケット') || q4.includes('遠征')) drawCheckMark(110, 760);
       if (q4.includes('グッズ')) drawCheckMark(110, 789);
       if (q4.includes('CD') || q4.includes('円盤') || q4.includes('書籍')) drawCheckMark(110, 813);
-      if (q4.includes('課金') || q4.includes('スパチャ')) drawCheckMark(405, 760);
-      if (q4.includes('飲食') || q4.includes('コラボ')) drawCheckMark(405, 789);
-      if (q4.includes('その他')) drawCheckMark(405, 813);
+      if (q4.includes('課金') || q4.includes('スパチャ')) drawCheckMark(406, 760);
+      if (q4.includes('飲食') || q4.includes('コラボ')) drawCheckMark(406, 789);
+      if (q4.includes('その他')) drawCheckMark(406, 813);
 
       // 7. フリースペース
       drawCenteredBoxText(r['フリースペース'], 385, 902, 580, 20, 2);
@@ -268,10 +268,10 @@
       // 質問１（よくいく場所・参加するもの：チェックマークを□の中央へ微調整）
       const q1 = String(r['質問１'] || '');
       if (q1.includes('ライブ') || q1.includes('コンサート')) drawCheckMark(74, 637);
-      if (q1.includes('舞台') || q1.includes('観劇')) drawCheckMark(74, 660);
+      if (q1.includes('舞台') || q1.includes('観劇')) drawCheckMark(74, 661);
       if (q1.includes('イベント') || q1.includes('握手会')) drawCheckMark(74, 688);
-      if (q1.includes('聖地')) drawCheckMark(265, 637);
-      if (q1.includes('その他')) drawCheckMark(265, 660);
+      if (q1.includes('聖地')) drawCheckMark(264, 637);
+      if (q1.includes('その他')) drawCheckMark(264, 661);
 
       drawCenteredBoxText(r['質問２'], 552, 664, 280, 19, 2);
 
@@ -311,9 +311,9 @@
       ctx.textBaseline = "middle";
       const gender = String(r['性別'] || '');
       if (gender.includes('男')) {
-        ctx.fillText("✔", 534, 244);
+        ctx.fillText("✔", 535, 244);
       } else if (gender.includes('女')) {
-        ctx.fillText("✔", 598, 244);
+        ctx.fillText("✔", 600, 244);
       } else if (gender !== '') {
         ctx.fillText("✔", 661, 244);
       }
